@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en-IN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Apexora AI | Career Guidance Platform</title>
+<meta name="description" content="Apexora AI is a free career guidance platform for students in India. Explore step-by-step roadmaps for Engineering, Medical, Law, Civil Services and more, plus a career quiz and exam calendar.">
+<meta property="og:title" content="Apexora AI | Career Guidance Platform">
+<meta property="og:description" content="Find your career roadmap. Clear, step-by-step and completely free.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://anshulverma5014.github.io/Apexora-AI/">
+<meta name="theme-color" content="#5B4DF5">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🚀%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F7F7FC; --surface:#FFFFFF; --surface2:#EFEFFA; --text:#14142B; --muted:#5E5E7A;
+  --line:#E2E2F0; --brand:#5B4DF5; --brand2:#8B5CF6; --accent:#F59E0B; --ok:#10B981;
+  --shadow:0 10px 40px -12px rgba(91,77,245,.25); --radius:18px;
+}
+:root[data-theme="dark"]{
+  --bg:#0C0C1A; --surface:#15152B; --surface2:#1C1C38; --text:#F1F1FB; --muted:#9C9CBA;
+  --line:#26264A; --brand:#8478FF; --brand2:#A78BFA; --accent:#FBBF24; --ok:#34D399;
+  --shadow:0 10px 40px -12px rgba(0,0,0,.6);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font-family:'Plus Jakarta Sans',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased;transition:background .3s,color .3s}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.wrap{max-width:1140px;margin:0 auto;padding:0 20px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--brand);color:#fff;padding:8px 14px;border-radius:8px;z-index:100}
+.skip:focus{left:8px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+
+/* NAV */
+nav{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;height:66px;gap:16px}
+.logo{font-weight:800;font-size:1.2rem;letter-spacing:-.02em;display:flex;gap:8px;align-items:center}
+.logo span.g{background:linear-gradient(120deg,var(--brand),var(--brand2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.links{display:flex;gap:26px;font-weight:600;font-size:.93rem;color:var(--muted)}
+.links a:hover{color:var(--text)}
+.nav-r{display:flex;gap:10px;align-items:center}
+.icon-btn{width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--surface);display:grid;place-items:center;font-size:1.05rem}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:14px;font-weight:700;font-size:.95rem;transition:transform .15s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn-p{background:linear-gradient(120deg,var(--brand),var(--brand2));color:#fff;box-shadow:var(--shadow)}
+.btn-g{border:1.5px solid var(--line);background:var(--surface)}
+.menu-btn{display:none}
+
+/* HERO */
+.hero{position:relative;overflow:hidden;padding:72px 0 56px}
+.hero::before{content:"";position:absolute;inset:-20% -10% auto auto;width:620px;height:620px;background:radial-gradient(circle,rgba(139,92,246,.28),transparent 65%);z-index:-1}
+.hero::after{content:"";position:absolute;inset:auto auto -30% -10%;width:520px;height:520px;background:radial-gradient(circle,rgba(245,158,11,.18),transparent 65%);z-index:-1}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+.eyebrow{display:inline-flex;gap:8px;align-items:center;font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--brand);background:var(--surface2);padding:7px 14px;border-radius:99px;border:1px solid var(--line)}
+h1{font-size:clamp(2.4rem,5.6vw,4.2rem);line-height:1.05;letter-spacing:-.035em;font-weight:800;margin:18px 0}
+h1 em{font-style:normal;background:linear-gradient(120deg,var(--brand),var(--brand2) 60%,var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:1.12rem;color:var(--muted);max-width:540px}
+.search{display:flex;gap:8px;margin-top:28px;max-width:520px;background:var(--surface);border:1.5px solid var(--line);border-radius:16px;padding:6px;box-shadow:var(--shadow)}
+.search input{flex:1;border:0;background:transparent;padding:10px 14px;font:inherit;color:var(--text);min-width:0}
+.search input:focus{outline:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chip{padding:7px 15px;border-radius:99px;font-size:.85rem;font-weight:600;border:1px solid var(--line);background:var(--surface);color:var(--muted);transition:.2s}
+.chip:hover{border-color:var(--brand);color:var(--brand)}
+.trust{display:flex;flex-wrap:wrap;gap:18px;margin-top:26px;font-size:.88rem;color:var(--muted);font-weight:600}
+.trust span::before{content:"✓ ";color:var(--ok);font-weight:800}
+
+/* hero card */
+.mock{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:22px;box-shadow:var(--shadow);position:relative}
+.mock-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;font-weight:700}
+.dots{display:flex;gap:6px}.dots i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.mock-t{font-size:.78rem;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.06em}
+.mstep{display:flex;gap:12px;align-items:flex-start;padding:12px;border-radius:14px;margin-bottom:8px;background:var(--surface2);opacity:0;transform:translateY(10px);animation:in .6s forwards}
+.mstep:nth-of-type(1){animation-delay:.2s}.mstep:nth-of-type(2){animation-delay:.6s}.mstep:nth-of-type(3){animation-delay:1s}.mstep:nth-of-type(4){animation-delay:1.4s}
+.mstep b{display:block;font-size:.95rem}.mstep small{color:var(--muted)}
+.mnum{width:30px;height:30px;border-radius:10px;background:linear-gradient(120deg,var(--brand),var(--brand2));color:#fff;display:grid;place-items:center;font-weight:800;font-size:.85rem;flex:none}
+.mock .bar{height:8px;border-radius:9px;background:var(--surface2);margin-top:12px;overflow:hidden}
+.mock .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--brand),var(--accent));animation:fill 2.2s .4s forwards}
+.float{position:absolute;right:-14px;top:-16px;background:var(--accent);color:#1b1200;font-weight:800;font-size:.8rem;padding:8px 14px;border-radius:12px;transform:rotate(4deg);box-shadow:0 8px 20px -6px rgba(245,158,11,.6)}
+@keyframes in{to{opacity:1;transform:none}}
+@keyframes fill{to{width:72%}}
+
+/* marquee */
+.strip{border-block:1px solid var(--line);background:var(--surface);overflow:hidden;padding:14px 0}
+.track{display:flex;gap:44px;width:max-content;animation:slide 32s linear infinite;font-weight:800;color:var(--muted);letter-spacing:.04em}
+.track span{opacity:.75}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* sections */
+section{padding:84px 0}
+.sh{max-width:680px;margin-bottom:40px}
+.sh .k{color:var(--brand);font-weight:800;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase}
+.sh h2{font-size:clamp(1.8rem,3.6vw,2.7rem);line-height:1.12;letter-spacing:-.03em;font-weight:800;margin:10px 0 12px}
+.sh p{color:var(--muted);font-size:1.05rem}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;counter-reset:s}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;position:relative;transition:.25s}
+.step:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.step::before{counter-increment:s;content:"0" counter(s);font-weight:800;font-size:2.2rem;color:var(--brand);opacity:.28;letter-spacing:-.04em}
+.step h3{margin:6px 0 6px;font-size:1.1rem}.step p{color:var(--muted);font-size:.93rem}
+
+/* roadmap */
+#careers{background:var(--surface2)}
+.rm-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.tab{padding:10px 18px;border-radius:14px;font-weight:700;font-size:.92rem;border:1.5px solid var(--line);background:var(--surface);transition:.2s}
+.tab[aria-selected="true"]{background:linear-gradient(120deg,var(--brand),var(--brand2));color:#fff;border-color:transparent;box-shadow:var(--shadow)}
+.rm{display:grid;grid-template-columns:.8fr 1.2fr;gap:20px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:28px}
+.rm-ic{font-size:2.6rem}
+.panel h3{font-size:1.6rem;letter-spacing:-.02em;margin:6px 0 4px}
+.panel .tag{color:var(--muted);margin-bottom:18px}
+.meta{display:grid;gap:12px;margin:18px 0}
+.meta div{background:var(--surface2);border-radius:14px;padding:12px 14px}
+.meta small{display:block;color:var(--muted);font-weight:700;font-size:.72rem;letter-spacing:.07em;text-transform:uppercase}
+.meta span{font-weight:600}
+.tip{border-left:4px solid var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent);padding:12px 14px;border-radius:0 12px 12px 0;font-size:.93rem}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.acts .btn{padding:10px 16px;font-size:.88rem}
+.tl{list-style:none;position:relative;margin-left:8px}
+.tl::before{content:"";position:absolute;left:15px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--brand),var(--accent));opacity:.35}
+.tl li{position:relative;padding:0 0 22px 52px}
+.tl li:last-child{padding-bottom:0}
+.tl .n{position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:var(--surface);border:2px solid var(--brand);color:var(--brand);font-weight:800;font-size:.85rem;display:grid;place-items:center}
+.tl h4{font-size:1.02rem}.tl p{color:var(--muted);font-size:.93rem}
+
+/* quiz */
+.quiz{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:32px;max-width:760px;box-shadow:var(--shadow)}
+.qtop{display:flex;justify-content:space-between;color:var(--muted);font-weight:700;font-size:.85rem;margin-bottom:10px}
+.qbar{height:8px;background:var(--surface2);border-radius:9px;overflow:hidden;margin-bottom:22px}
+.qbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--brand),var(--accent));transition:width .4s}
+.quiz h3{font-size:1.35rem;margin-bottom:18px;letter-spacing:-.01em}
+.opts{display:grid;gap:10px}
+.opt{text-align:left;padding:14px 18px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg);font-weight:600;transition:.2s}
+.opt:hover{border-color:var(--brand);transform:translateX(4px)}
+.res{display:grid;gap:12px;margin:18px 0}
+.rrow{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;background:var(--surface2);padding:14px 16px;border-radius:16px}
+.rrow .e{font-size:1.7rem}
+.rrow b{display:block}
+.pct{height:6px;background:var(--line);border-radius:9px;margin-top:6px;overflow:hidden}.pct i{display:block;height:100%;background:linear-gradient(90deg,var(--brand),var(--accent))}
+.rrow button{font-weight:700;color:var(--brand);font-size:.88rem}
+
+/* exams */
+.exams{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.ex{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px}
+.ex b{font-size:1.05rem}.ex small{display:block;color:var(--muted)}
+.ex .w{margin-top:10px;display:inline-block;font-size:.78rem;font-weight:700;color:var(--brand);background:var(--surface2);padding:4px 10px;border-radius:99px}
+.note{margin-top:16px;color:var(--muted);font-size:.9rem}
+
+/* stats */
+#why{background:linear-gradient(135deg,#2B2290,#5B4DF5 55%,#8B5CF6);color:#fff}
+#why .sh p,#why .sh .k{color:rgba(255,255,255,.8)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.stat{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:20px;padding:28px}
+.stat b{display:block;font-size:2.8rem;letter-spacing:-.04em;line-height:1}
+.stat span{opacity:.85}
+
+/* faq */
+.faq{max-width:780px;display:grid;gap:10px}
+details{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:0 20px}
+summary{cursor:pointer;font-weight:700;padding:18px 0;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:1.4rem;color:var(--brand);line-height:1}
+details[open] summary::after{content:"–"}
+details p{color:var(--muted);padding:0 0 18px}
+
+/* cta */
+.cta{background:var(--surface);border:1px solid var(--line);border-radius:28px;padding:56px 32px;text-align:center;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.cta::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% -20%,rgba(139,92,246,.22),transparent 60%)}
+.cta>*{position:relative}
+.cta h2{font-size:clamp(1.8rem,3.6vw,2.6rem);letter-spacing:-.03em;margin-bottom:10px}
+.cta p{color:var(--muted);max-width:520px;margin:0 auto 24px}
+.cta .acts{justify-content:center}
+
+/* footer */
+footer{border-top:1px solid var(--line);padding:52px 0 28px;background:var(--surface)}
+.fg{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:32px}
+footer h5{font-size:.8rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+footer li{list-style:none;margin-bottom:8px;font-weight:500}
+footer li a:hover{color:var(--brand)}
+footer p.s{color:var(--muted);font-size:.93rem;margin-top:10px;max-width:300px}
+.disc{margin-top:34px;padding-top:22px;border-top:1px solid var(--line);color:var(--muted);font-size:.82rem}
+.disc p+p{margin-top:6px}
+.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,30px);background:var(--text);color:var(--bg);padding:12px 20px;border-radius:12px;font-weight:600;opacity:0;pointer-events:none;transition:.3s;z-index:90}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s}
+.reveal.in{opacity:1;transform:none}
+
+@media(max-width:920px){
+  .hero-grid,.rm{grid-template-columns:1fr}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .stats{grid-template-columns:1fr}
+  .fg{grid-template-columns:1fr 1fr}
+  .links{display:none;position:absolute;top:66px;left:0;right:0;background:var(--surface);flex-direction:column;padding:18px 20px;border-bottom:1px solid var(--line);gap:14px}
+  .links.open{display:flex}
+  .menu-btn{display:grid}
+  .nav-cta{display:none}
+}
+@media(max-width:560px){
+  section{padding:60px 0}.hero{padding:44px 0 36px}
+  .steps{grid-template-columns:1fr}.fg{grid-template-columns:1fr}
+  .quiz{padding:22px}.rrow{grid-template-columns:auto 1fr}.rrow button{grid-column:1/-1;text-align:left}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .reveal,.mstep{opacity:1;transform:none}.mock .bar i{width:72%}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<nav>
+  <div class="wrap nav-in">
+    <a href="#top" class="logo"><span>🚀</span><span class="g">Apexora AI</span></a>
+    <div class="links" id="links">
+      <a href="#how">How it works</a>
+      <a href="#careers">Careers</a>
+      <a href="#quiz">Career Quiz</a>
+      <a href="#exams">Exam Calendar</a>
+      <a href="#faq">FAQ</a>
+      <a href="https://github.com/anshulverma5014" target="_blank" rel="noopener">GitHub</a>
+    </div>
+    <div class="nav-r">
+      <button class="icon-btn" id="theme" aria-label="Toggle theme">🌙</button>
+      <a href="#careers" class="btn btn-p nav-cta">Start Now</a>
+      <button class="icon-btn menu-btn" id="menu" aria-label="Menu" aria-expanded="false">☰</button>
+    </div>
+  </div>
+</nav>
+
+<main id="main">
+<!-- HERO -->
+<header class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">🇮🇳 Built for students in India</span>
+      <h1>Write your own <em>future.</em></h1>
+      <p class="lead">What after 10th? Which field after 12th? Apexora AI gives you a clear, step-by-step roadmap for every major career, completely free.</p>
+      <form class="search" id="searchForm" role="search">
+        <input id="q" type="search" placeholder="Search a career: doctor, pilot, CA, law…" aria-label="Search careers">
+        <button class="btn btn-p" type="submit">Search →</button>
+      </form>
+      <div class="chips" id="heroChips"></div>
+      <div class="trust"><span>100% free</span><span>Clear and simple</span><span>No login needed</span></div>
+    </div>
+    <div class="mock reveal" aria-hidden="true">
+      <div class="float">Free roadmap ✨</div>
+      <div class="mock-h"><div class="dots"><i></i><i></i><i></i></div><span class="mock-t">Roadmap preview</span></div>
+      <div class="mstep"><div class="mnum">1</div><div><b>Complete 12th (PCM)</b><small>Physics, Chemistry, Maths</small></div></div>
+      <div class="mstep"><div class="mnum">2</div><div><b>JEE Main / Advanced</b><small>College based on your rank</small></div></div>
+      <div class="mstep"><div class="mnum">3</div><div><b>B.Tech (4 years)</b><small>Skills and internships</small></div></div>
+      <div class="mstep"><div class="mnum">4</div><div><b>Placement / GATE</b><small>Job or higher studies</small></div></div>
+      <div class="bar"><i></i></div>
+    </div>
+  </div>
+</header>
+
+<div class="strip" aria-hidden="true"><div class="track" id="track"></div></div>
+
+<!-- HOW -->
+<section id="how">
+  <div class="wrap">
+    <div class="sh reveal"><span class="k">How it works</span><h2>From confusion to clarity in 4 steps.</h2><p>No coaching pressure, no random videos. One place, one clear plan.</p></div>
+    <div class="steps">
+      <div class="step reveal"><h3>Choose</h3><p>Take the quiz or search a career directly to see what fits you best.</p></div>
+      <div class="step reveal"><h3>Understand</h3><p>Eligibility, exams, duration and scope, all explained in simple language.</p></div>
+      <div class="step reveal"><h3>Plan</h3><p>Follow a step-by-step roadmap: what to do, when, and which exam to take.</p></div>
+      <div class="step reveal"><h3>Share</h3><p>Send a roadmap to friends or parents on WhatsApp so everyone is on the same page.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ROADMAPS -->
+<section id="careers">
+  <div class="wrap">
+    <div class="sh reveal"><span class="k">01 · Career Roadmaps</span><h2>Which path will you choose?</h2><p>Every career includes eligibility, key exams, a timeline and a practical tip. Select a tab to explore.</p></div>
+    <div class="rm-tabs" id="tabs" role="tablist" aria-label="Careers"></div>
+    <div class="rm reveal" id="rm"></div>
+  </div>
+</section>
+
+<!-- QUIZ -->
+<section id="quiz">
+  <div class="wrap">
+    <div class="sh reveal"><span class="k">02 · Career Quiz</span><h2>Not sure yet? Six questions, one minute.</h2><p>Tell us what you enjoy and we will show the careers that match you best. It is only a starting point; the final decision is yours.</p></div>
+    <div class="quiz reveal" id="quizBox"></div>
+  </div>
+</section>
+
+<!-- EXAMS -->
+<section id="exams" style="background:var(--surface2)">
+  <div class="wrap">
+    <div class="sh reveal"><span class="k">03 · Exam Calendar</span><h2>When do the major exams happen?</h2><p>Typical timings are shown to give you an idea. Dates change every year.</p></div>
+    <div class="exams" id="examGrid"></div>
+    <p class="note">⚠️ Always check the official website or notification (NTA, UPSC, CLAT Consortium, ICAI, IBPS) for exact dates, syllabus and eligibility.</p>
+  </div>
+</section>
+
+<!-- WHY -->
+<section id="why">
+  <div class="wrap">
+    <div class="sh reveal"><span class="k">Why Apexora AI</span><h2>Students can trust it.</h2><p>Built by a student, for students. No hidden charges and no spam.</p></div>
+    <div class="stats">
+      <div class="stat reveal"><b id="sRoad">8</b><span>Detailed career roadmaps</span></div>
+      <div class="stat reveal"><b>100%</b><span>Free, with no hidden charges</span></div>
+      <div class="stat reveal"><b>🇮🇳</b><span>Made for Indian students</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="wrap">
+    <div class="sh reveal"><span class="k">FAQ</span><h2>Common questions.</h2><p>Answers to the questions students ask most often.</p></div>
+    <div class="faq reveal">
+      <details><summary>Is Apexora AI really free?</summary><p>Yes. All roadmaps, the quiz and the exam calendar are free. No login and no payment required.</p></details>
+      <details><summary>Which stream should I choose after 10th?</summary><p>It depends on your interests and target career. Science (PCM) suits Engineering and Pilot, Science (PCB) suits Medical, and Commerce helps for CA and Banking. Law and Civil Services are open to any stream. Try the quiz first.</p></details>
+      <details><summary>Is the information 100% accurate?</summary><p>We provide general guidance. Exam patterns, age limits and dates change often, so please verify everything with the official notification before making a final decision.</p></details>
+      <details><summary>Can this replace coaching or counselling?</summary><p>No. It is a starting point that helps you understand the direction. For big decisions, please also talk to your parents, teachers and a career counsellor.</p></details>
+      <details><summary>My career is not listed. What should I do?</summary><p>Send us an email or a suggestion on GitHub. We keep adding new roadmaps.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="cta reveal">
+      <h2>See your roadmap today.</h2>
+      <p>One small step today makes a big difference tomorrow. Pick a career or take the quiz.</p>
+      <div class="acts"><a href="#careers" class="btn btn-p">Explore roadmaps</a><a href="#quiz" class="btn btn-g">Take the quiz</a><button class="btn btn-g" id="shareSite">📲 Share on WhatsApp</button></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fg">
+      <div>
+        <a href="#top" class="logo"><span>🚀</span><span class="g">Apexora AI</span></a>
+        <p class="s">Free career guidance for students in India. Find your roadmap and build your future.</p>
+      </div>
+      <div><h5>Careers</h5><ul id="fCareers"></ul></div>
+      <div><h5>Explore</h5><ul>
+        <li><a href="#quiz">Career Quiz</a></li><li><a href="#exams">Exam Calendar</a></li><li><a href="#faq">FAQ</a></li>
+        <li><a href="https://anshulverma5014.github.io/Resume-Builder/" target="_blank" rel="noopener">Resume Builder</a></li></ul></div>
+      <div><h5>Connect</h5><ul>
+        <li><a href="https://github.com/anshulverma5014" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/anshul-raj-verma-643338346" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="mailto:anshulverma6809@gmail.com">Email</a></li></ul></div>
+    </div>
+    <div class="disc">
+      <p><b>Disclaimer:</b> Apexora AI provides general educational guidance only. It is not professional counselling or official advice. Exam dates, eligibility and fees change often, so always verify with the official notification.</p>
+      <p>© 2026 Apexora AI · Anshul Raj Verma · Made with ❤️ for Indian students</p>
+    </div>
+  </div>
+</footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* ---------- DATA ---------- */
+const CAREERS = [
+ {id:'eng',ic:'⚙️',name:'Engineering',tag:'Technology, machines and problem solving',who:'12th with PCM (Physics, Chemistry, Maths)',exams:'JEE Main, JEE Advanced, state CETs, BITSAT',dur:'4 years (B.Tech)',
+  steps:[['Complete 12th (PCM)','Build a strong grip on Maths and Physics. Prepare for entrance exams alongside your boards.'],['Entrance exams','Take JEE Main (plus JEE Advanced for the IITs), state CETs or private college exams.'],['Counselling','Choose your branch and college through JoSAA or state counselling, based on your rank.'],['B.Tech (4 years)','Study core subjects and add coding, projects and internships.'],['Job or higher studies','Campus placement, GATE for M.Tech or PSUs, or a startup or MBA.']],
+  tip:'Skills matter more than the branch name. Projects and internships make your resume stand out.'},
+ {id:'med',ic:'🩺',name:'Medical / MBBS',tag:'The journey to becoming a doctor',who:'12th with PCB (Physics, Chemistry, Biology)',exams:'NEET UG, later NEET PG',dur:'MBBS 4.5 years + 1 year internship',
+  steps:[['Complete 12th (PCB)','Master Biology and Chemistry from the NCERT books. This is the foundation of NEET.'],['NEET UG','A single national exam. Your score decides your seat in MBBS, BDS or AYUSH courses.'],['Counselling','Colleges are allotted through MCC (all India) and state counselling.'],['MBBS + internship','4.5 years of study followed by a compulsory 1-year rotating internship.'],['Specialisation','Take NEET PG for MD/MS or a diploma, or start practising.']],
+  tip:'It is a long, demanding path. Also explore backup options such as BDS, BAMS, B.Sc Nursing and Allied Health.'},
+ {id:'civil',ic:'🏛️',name:'Civil Services',tag:'IAS, IPS, IFS and more',who:'Graduation in any stream',exams:'UPSC CSE (Prelims, Mains, Interview)',dur:'Graduation + typically 1 to 3 years of preparation',
+  steps:[['Graduation','Any stream is fine. You can begin preparing in your final year.'],['Syllabus and NCERTs','Understand the UPSC syllabus, clear basics from NCERT books and read current affairs daily.'],['Prelims','An objective exam with General Studies and CSAT. CSAT is qualifying only; the merit comes from General Studies.'],['Mains and interview','Descriptive papers, an optional subject and a personality test.'],['Training and service','Selected candidates train at LBSNAA and receive a cadre allotment.']],
+  tip:'Age limits and the number of attempts vary by category. Read the official UPSC notification carefully.'},
+ {id:'law',ic:'⚖️',name:'Law',tag:'Courts, corporate law and policy',who:'12th in any stream, or after graduation',exams:'CLAT, AILET, LSAT-India, state law CETs',dur:'5 years integrated or 3 years LLB',
+  steps:[['Complete 12th','Any stream works. Focus on English, general knowledge and logical reasoning.'],['Entrance','Take CLAT (for NLUs), AILET (NLU Delhi) or university-specific exams.'],['5-year BA LLB','Study law along with arts or commerce subjects, moot courts and internships.'],['Internships','Gain practical experience with lawyers, firms and NGOs.'],['Practice or career','After Bar Council registration: litigation, corporate law, judicial services or an LLM.']],
+  tip:'Reading and writing matter most in law. Build a daily habit of reading newspapers and editorials.'},
+ {id:'ca',ic:'📊',name:'Chartered Accountant',tag:'Accounts, audit and taxation',who:'Registration after 10th or 12th; Commerce is helpful',exams:'ICAI: Foundation, Intermediate, Final',dur:'Typically 4.5 to 5.5 years',
+  steps:[['Foundation','Register with ICAI and clear the Foundation level.'],['Intermediate','Papers in two groups covering accounting, law, taxation and audit.'],['Articleship','Practical training under a practising CA, around 2 to 3 years depending on the scheme.'],['Final','Advanced papers. Once you pass, you receive ICAI membership.'],['Career','Audit, tax, consulting, finance roles or your own practice.']],
+  tip:'ICAI updates its scheme from time to time. Check the latest rules at icai.org.'},
+ {id:'bank',ic:'🏦',name:'Banking',tag:'A stable career in public and private banks',who:'Graduation in any stream',exams:'IBPS PO/Clerk, SBI PO/Clerk, RBI Grade B',dur:'Graduation + typically 6 to 12 months of preparation',
+  steps:[['Graduation','Final-year students can apply for several exams. Check each notification.'],['Prelims','Reasoning, Quantitative Aptitude and English. Speed and accuracy matter most.'],['Mains','More detailed papers, plus a descriptive test in some exams.'],['Interview','Tests your personality and banking awareness.'],['Joining','Join as a Probationary Officer or Clerk, then move up the promotion ladder.']],
+  tip:'Take mock tests every day. Time management is the real key to this exam.'},
+ {id:'pilot',ic:'✈️',name:'Pilot',tag:'Commercial aviation',who:'12th with Physics and Maths',exams:'DGCA medical, ground exams, flying hours',dur:'Typically 18 to 24 months of training',
+  steps:[['Complete 12th (PCM)','As per DGCA rules, Physics and Maths are required.'],['Medical','Obtain DGCA Class 2 and Class 1 medical clearance.'],['Flying school','Join a DGCA-approved Flying Training Organisation (FTO).'],['CPL','Complete ground exams and flying hours (around 200) to earn a Commercial Pilot Licence.'],['Airline job','After airline selection and type rating, start as a First Officer.']],
+  tip:'Training is expensive. Compare fees, scholarships and loan options before you commit.'},
+ {id:'design',ic:'🎨',name:'Design',tag:'UI/UX, product, fashion and graphics',who:'12th in any stream',exams:'UCEED, NID DAT, NIFT, CEED',dur:'Typically 4 years (B.Des)',
+  steps:[['Basics','Start working on sketching, observation and creativity.'],['Entrance','Take exams such as UCEED (IIT), NID DAT and NIFT.'],['B.Des','Learn design thinking and tools through studio projects.'],['Portfolio','Showcase your work online. Your portfolio is your resume.'],['Career','UI/UX, product, graphic, fashion, animation or freelancing.']],
+  tip:'Design something every day. Start sharing your work on Behance or Dribbble.'}
+];
+
+const EXAMS = [
+ ['JEE Main','Engineering (NITs, IIITs)','Jan and Apr (2 sessions)'],
+ ['NEET UG','MBBS / BDS / AYUSH','Around May'],
+ ['CUET UG','Central universities','May to June'],
+ ['CLAT','Law (NLUs)','Around Dec'],
+ ['UPSC CSE Prelims','Civil Services','Around May'],
+ ['CAT','MBA (IIMs)','Around Nov'],
+ ['IBPS PO / Clerk','Banking','Around Aug to Oct'],
+ ['UCEED','Design (IIT)','Around Jan']
+];
+
+const QUIZ = [
+ {q:'What do you enjoy doing the most?',o:[
+  ['Building machines, code or things',{eng:3,pilot:1,design:1}],
+  ['Helping people with their health',{med:3}],
+  ['Working with numbers and money',{ca:3,bank:2}],
+  ['Debating society and policy',{civil:3,law:3}],
+  ['Drawing, designing and being creative',{design:3}]]},
+ {q:'Which school subject is your favourite?',o:[
+  ['Maths / Physics',{eng:3,pilot:2}],
+  ['Biology',{med:3}],
+  ['Accountancy / Economics',{ca:3,bank:2}],
+  ['History / Political Science / English',{civil:2,law:3}],
+  ['Art / Drawing',{design:3}]]},
+ {q:'What kind of work environment do you prefer?',o:[
+  ['Solving problems at a desk',{eng:2,ca:2,bank:1}],
+  ['A hospital or hands-on work',{med:3}],
+  ['Leadership and travel in the field',{civil:2,pilot:3}],
+  ['A courtroom or talking with people',{law:3,civil:1}],
+  ['A creative studio',{design:3}]]},
+ {q:'How many years of study are you ready for?',o:[
+  ['3 to 4 years',{eng:1,design:2,bank:2,pilot:1}],
+  ['5 to 6 years',{law:2,ca:2,med:1}],
+  ['As long as it takes',{med:3,civil:2}]]},
+ {q:'How do you feel about competition?',o:[
+  ['One big, high-stakes exam',{civil:2,med:2}],
+  ['Multiple levels with steady progress',{ca:3,bank:2}],
+  ['Skills and portfolio over exams',{design:2,eng:2,pilot:1}]]},
+ {q:'What matters most to you in a career?',o:[
+  ['Respect and impact on society',{civil:3,med:3}],
+  ['Fast growth and high earnings',{ca:2,eng:2,pilot:2}],
+  ['Stability and security',{bank:3,civil:2}],
+  ['Freedom and creativity',{design:3,law:1}]]}
+];
+
+/* ---------- HELPERS ---------- */
+const $ = s => document.querySelector(s);
+const toast = m => { const t=$('#toast'); t.textContent=m; t.classList.add('on'); setTimeout(()=>t.classList.remove('on'),2200); };
+const byId = id => CAREERS.find(c=>c.id===id);
+const store = {
+  get(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } },
+  set(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
+};
+
+/* ---------- THEME ---------- */
+const root = document.documentElement;
+function setTheme(t){ root.setAttribute('data-theme',t); $('#theme').textContent = t==='dark' ? '☀️' : '🌙'; store.set('apx-theme',t); }
+setTheme(store.get('apx-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+$('#theme').onclick = () => setTheme(root.getAttribute('data-theme')==='dark' ? 'light' : 'dark');
+$('#menu').onclick = e => { const l=$('#links'); const o=l.classList.toggle('open'); e.currentTarget.setAttribute('aria-expanded',o); };
+$('#links').addEventListener('click',e=>{ if(e.target.tagName==='A') $('#links').classList.remove('open'); });
+
+/* ---------- STATIC FILL ---------- */
+$('#sRoad').textContent = CAREERS.length;
+const tr = ['JEE','NEET','CUET','CLAT','UPSC','CAT','IBPS','UCEED','CA Foundation','NDA'];
+$('#track').innerHTML = [...tr,...tr].map(x=>`<span>${x}</span>`).join('');
+$('#heroChips').innerHTML = CAREERS.slice(0,7).map(c=>`<button class="chip" data-id="${c.id}">${c.name.split(' /')[0]}</button>`).join('');
+$('#fCareers').innerHTML = CAREERS.slice(0,5).map(c=>`<li><a href="#careers" data-id="${c.id}">${c.name}</a></li>`).join('');
+$('#examGrid').innerHTML = EXAMS.map(e=>`<div class="ex"><b>${e[0]}</b><small>${e[1]}</small><span class="w">📅 ${e[2]}</span></div>`).join('');
+
+/* ---------- ROADMAPS ---------- */
+let current = CAREERS[0].id;
+function renderTabs(){
+  $('#tabs').innerHTML = CAREERS.map(c=>`<button class="tab" role="tab" data-id="${c.id}" aria-selected="${c.id===current}">${c.ic} ${c.name}</button>`).join('');
+}
+function renderRoadmap(){
+  const c = byId(current);
+  $('#rm').innerHTML = `
+  <aside class="panel">
+    <div class="rm-ic">${c.ic}</div><h3>${c.name}</h3><p class="tag">${c.tag}</p>
+    <div class="meta">
+      <div><small>Eligibility</small><span>${c.who}</span></div>
+      <div><small>Key exams</small><span>${c.exams}</span></div>
+      <div><small>Duration</small><span>${c.dur}</span></div>
+    </div>
+    <div class="tip">💡 <b>Tip:</b> ${c.tip}</div>
+    <div class="acts">
+      <button class="btn btn-p" id="shareRm">📲 Share on WhatsApp</button>
+      <button class="btn btn-g" id="saveRm">${store.get('apx-save-'+c.id)?'★ Saved':'☆ Save'}</button>
+    </div>
+  </aside>
+  <div class="panel"><ol class="tl">${c.steps.map((s,i)=>`<li><span class="n">${i+1}</span><h4>${s[0]}</h4><p>${s[1]}</p></li>`).join('')}</ol></div>`;
+  $('#shareRm').onclick = () => {
+    const t = `${c.name} roadmap (Apexora AI): ${c.dur}. Take a look: https://anshulverma5014.github.io/Apexora-AI/`;
+    open('https://wa.me/?text='+encodeURIComponent(t),'_blank','noopener');
+  };
+  $('#saveRm').onclick = e => {
+    const k='apx-save-'+c.id;
+    if(store.get(k)){ store.set(k,''); e.target.textContent='☆ Save'; toast('Removed from saved'); }
+    else { store.set(k,'1'); e.target.textContent='★ Saved'; toast('Roadmap saved on this device'); }
+  };
+}
+function openCareer(id,scroll){
+  if(!byId(id)) return; current=id; renderTabs(); renderRoadmap();
+  if(scroll) $('#careers').scrollIntoView({behavior:'smooth'});
+}
+renderTabs(); renderRoadmap();
+$('#tabs').addEventListener('click',e=>{ const b=e.target.closest('.tab'); if(b) openCareer(b.dataset.id,false); });
+document.addEventListener('click',e=>{ const b=e.target.closest('[data-id]'); if(b && (b.classList.contains('chip')||b.closest('#fCareers'))) openCareer(b.dataset.id,true); });
+
+/* search: simple keyword aliases */
+const ALIAS = {eng:'engineer engineering btech b.tech jee it coding software',med:'doctor medical mbbs neet bds dentist',civil:'ias ips upsc civil officer',law:'lawyer law clat judge advocate',ca:'ca chartered accountant account finance commerce',bank:'bank banking ibps sbi po clerk rbi',pilot:'pilot aviation flying airline',design:'design designer ui ux fashion nid nift graphics'};
+$('#searchForm').addEventListener('submit',e=>{
+  e.preventDefault(); const q=$('#q').value.trim().toLowerCase(); if(!q) return;
+  const hit = CAREERS.find(c => (c.name+' '+ALIAS[c.id]).toLowerCase().includes(q) || ALIAS[c.id].split(' ').some(w=>w===q));
+  if(hit){ openCareer(hit.id,true); } else { toast('Career not found yet. Try the quiz!'); }
+});
+
+/* ---------- QUIZ ---------- */
+let qi=0, score={};
+function renderQ(){
+  const box=$('#quizBox');
+  if(qi>=QUIZ.length){ return renderResult(); }
+  const q=QUIZ[qi];
+  box.innerHTML = `<div class="qtop"><span>Question ${qi+1} of ${QUIZ.length}</span><span>Apexora Quiz</span></div>
+  <div class="qbar"><i style="width:${(qi/QUIZ.length)*100}%"></i></div>
+  <h3>${q.q}</h3><div class="opts">${q.o.map((o,i)=>`<button class="opt" data-i="${i}">${o[0]}</button>`).join('')}</div>`;
+}
+function renderResult(){
+  const max = Math.max(...Object.values(score),1);
+  const top = Object.entries(score).sort((a,b)=>b[1]-a[1]).slice(0,3);
+  $('#quizBox').innerHTML = `<div class="qtop"><span>Result</span><span>Done ✓</span></div>
+  <div class="qbar"><i style="width:100%"></i></div>
+  <h3>Your top career matches 🎯</h3>
+  <div class="res">${top.map(([id,s])=>{const c=byId(id),p=Math.round(s/max*100);return `<div class="rrow"><span class="e">${c.ic}</span><div><b>${c.name}</b><div class="pct"><i style="width:${p}%"></i></div></div><button data-open="${id}">View roadmap →</button></div>`}).join('')}</div>
+  <p class="note">This quiz only gives you an idea. Explore more careers and talk to your parents and teachers.</p>
+  <div class="acts"><button class="btn btn-g" id="retry">🔁 Retake quiz</button></div>`;
+  $('#retry').onclick = () => { qi=0; score={}; renderQ(); };
+}
+$('#quizBox').addEventListener('click',e=>{
+  const o=e.target.closest('.opt');
+  if(o){ const w=QUIZ[qi].o[+o.dataset.i][1]; for(const k in w) score[k]=(score[k]||0)+w[k]; qi++; renderQ(); return; }
+  const r=e.target.closest('[data-open]'); if(r) openCareer(r.dataset.open,true);
+});
+renderQ();
+
+/* ---------- SHARE SITE ---------- */
+$('#shareSite').onclick = () => open('https://wa.me/?text='+encodeURIComponent('Apexora AI: free career roadmaps for students in India. https://anshulverma5014.github.io/Apexora-AI/'),'_blank','noopener');
+
+/* ---------- REVEAL ---------- */
+const io = 'IntersectionObserver' in window ? new IntersectionObserver(es=>es.forEach(x=>{ if(x.isIntersecting){ x.target.classList.add('in'); io.unobserve(x.target); } }),{threshold:.12}) : null;
+document.querySelectorAll('.reveal').forEach(el=> io ? io.observe(el) : el.classList.add('in'));
+</script>
+</body>
+</html>
